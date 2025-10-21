@@ -1,0 +1,149 @@
+/* ------------------ IMPORT FONTS ------------------ */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Oswald:wght@400;600;700&display=swap");
+
+* {
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ------------------ TYPOGRAFI ------------------ */
+
+h1,
+h2,
+h3 {
+  font-family: "Oswald", sans-serif;
+}
+
+body,
+p,
+li,
+a,
+button {
+  font-family: "Montserrat", sans-serif;
+}
+
+/* ------------------ LINKS OG KNAPPER ------------------ */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.kontakt-btn {
+  background-color: #e5d8a7;
+  color: white;
+  padding: 10px 24px;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.kontakt-btn:hover {
+  background-color: #ffffff;
+  color: black;
+}
+
+/* ------------------ BURGER MENU ------------------ */
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 25px;
+  height: 20px;
+  cursor: pointer;
+  z-index: 200;
+}
+
+.burger div {
+  width: 100%;
+  height: 3px;
+  background-color: white;
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+.toggle div:nth-child(1) {
+  transform: rotate(45deg) translateY(8px);
+}
+.toggle div:nth-child(2) {
+  opacity: 0;
+}
+.toggle div:nth-child(3) {
+  transform: rotate(-45deg) translateY(-8px);
+}
+
+/* ------------------ FOOTER ------------------ */
+footer {
+  background-color: white;
+  color: black;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 80px;
+}
+
+.footer-left img {
+  width: 25px;
+  margin-right: 10px;
+}
+
+.footer-right a {
+  color: black;
+  margin: 0 5px;
+}
+
+.footer-right a:hover {
+  text-decoration: underline;
+}
+/* ------------------ HEADER PÅ UNDERSIDER ------------------ */
+body.underside header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 15px 60px;
+  z-index: 1000;
+}
+
+body.underside .logo a {
+  color: #000;
+}
+
+body.underside .logo img {
+  filter: none;
+}
+
+body.underside .nav-links a {
+  color: #000;
+}
+
+body.underside .nav-links a:hover {
+  color: #0780b8;
+}
+
+body.underside .kontakt-btn {
+  background-color: #0780b8;
+  color: #fff;
+}
+
+body.underside .kontakt-btn:hover {
+  background-color: #079ee3;
+}
+
+body.underside main {
+  margin-top: 120px;
+}
+
+/* ------------------ GLOBAL MEDIA QUERIES ------------------ */
+@media (max-width: 900px) {
+  .burger {
+    display: flex;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}

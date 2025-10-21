@@ -1,0 +1,575 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ------------------ HEADER ------------------ */
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 25px 80px;
+  background: transparent;
+  z-index: 100;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.logo img {
+  width: 100px;
+  height: auto;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 9rem;
+}
+
+.nav-links a {
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 200;
+  letter-spacing: 1px;
+  padding: 8px 0;
+}
+
+.nav-links a:hover {
+  color: #e4dfc4;
+}
+
+/* ------------------ HERO (FORSIDE) ------------------ */
+.forside {
+  height: 100vh;
+  width: 100vw;
+  background-image: url("../billeder/Forside.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.forside h1 {
+  position: absolute;
+  top: 1.9cm;
+  left: 2cm;
+  z-index: 1;
+  font-size: 6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-align: left;
+  color: white;
+}
+
+/* ------------------ UNDERSIDER NAV ------------------ */
+.underside .nav-links a {
+  color: #000000;
+}
+
+.underside .kontakt-btn {
+  background-color: #0780b8;
+  color: #ffffff;
+  border-radius: 25px;
+  font-weight: 700;
+}
+
+.underside .kontakt-btn:hover {
+  background-color: #079ee3;
+}
+
+.underside main {
+  margin-top: 120px;
+}
+
+.underside .burger div {
+  background-color: #222;
+}
+
+.underside .burger.toggle div {
+  background-color: #fff;
+}
+
+@media (max-width: 900px) {
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 70%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    background: rgba(0, 0, 0, 0.9);
+    transform: translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.5s ease;
+  }
+
+  .nav-links.nav-active {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .kontakt-btn {
+    display: none;
+  }
+
+  .forside h1 {
+    font-size: 3rem;
+    padding: 0 20px;
+  }
+
+  .underside .nav-links a {
+    color: #fff !important;
+  }
+}
+
+/* ------------------ UDDANNELSESVEJEN ------------------ */
+body.underside {
+  background-color: #f4f6f8;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+.uddannelsesvejen {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 100px 20px;
+  background: linear-gradient(to right, rgba(244, 246, 248, 0.9) 50%, rgba(255, 255, 255, 0.3) 100%), url("../Billeder/fly-baggrund.jpg") no-repeat right center;
+  background-size: contain;
+  background-attachment: fixed;
+}
+
+.timeline {
+  position: relative;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 40px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #0780b8;
+  border-radius: 2px;
+}
+
+.trin {
+  display: flex;
+  gap: 30px;
+  position: relative;
+}
+
+.trin-nummer {
+  width: 80px;
+  height: 80px;
+  background-color: #0780b8;
+  color: rgb(255, 255, 255);
+  font-size: 2rem;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 15px rgba(7, 128, 184, 0.4);
+}
+
+.trin-indhold {
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 25px 30px;
+  flex: 1;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.trin-indhold:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.trin-indhold h2 {
+  font-size: 1.4rem;
+  color: #0780b8;
+  margin-bottom: 10px;
+}
+
+.trin-indhold p {
+  color: #333;
+  line-height: 1.6;
+}
+
+ul {
+  list-style-position: outside;
+  padding-left: 1.8rem;
+  margin-left: 0;
+}
+
+@media (max-width: 768px) {
+  .uddannelsesvejen {
+    background: #f4f6f8;
+  }
+
+  .timeline::before {
+    left: 25px;
+  }
+
+  .trin {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .trin-nummer {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* ------------------ KRAV OG FORMALIA ------------------ */
+.krav-og-formalia {
+  padding: 100px 40px;
+  background-color: #f4f6f8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.krav-og-formalia .container {
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.krav-samlet-boks h1 {
+  margin-bottom: 35px;
+}
+
+.krav-samlet-boks p em {
+  display: block;
+  margin-bottom: 25px;
+}
+
+.krav-samlet-boks h2 {
+  margin-bottom: 0;
+  color: #0780b8;
+}
+
+.krav-samlet-boks ul {
+  margin-top: 5px;
+}
+
+.tjeklister {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.tjekliste {
+  background: #ffffff;
+  flex: 1;
+  min-width: 350px;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.tjekliste h2 {
+  color: #0780b8;
+  margin-bottom: 15px;
+}
+
+.tjekliste h3 {
+  color: #0780b8;
+  margin-bottom: 15px;
+}
+
+/* ------------------ ofte stillede spørgsmål sektion ------------------ */
+.faq {
+  background: #fff;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.faq h2 {
+  color: #0780b8;
+  margin-bottom: 30px;
+}
+
+.faq-item + .faq-item {
+  margin-top: 20px;
+}
+
+.faq-item h3 {
+  color: #0780b8;
+  margin-bottom: 10px;
+}
+
+.faq-item p {
+  color: #000000;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .tjeklister {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* ------------------ FLYVESKOLER ------------------ */
+.flyveskoler-sektion {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  position: relative;
+  padding: 60px 20px;
+  color: #000;
+}
+.sektion-overskrift {
+  margin-left: 50px;
+  font-size: 2.5rem;
+  color: #000000;
+}
+.flyveskoler-sektion::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.5);
+  z-index: 0;
+}
+
+.flyveskole-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  margin: 0 40px 60px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.flyveskole-row.reverse {
+  flex-direction: row-reverse;
+}
+
+.flyveskole-boks {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 25px;
+  min-width: 280px;
+}
+
+.flyveskole-boks h2 {
+  font-size: 1.3rem;
+  color: #0780b8;
+  margin-bottom: 15px;
+}
+
+.kort-billede {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .flyveskole-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .kort-billede {
+    width: 200px;
+    height: 200px;
+    margin-top: 20px;
+  }
+}
+
+/* ------------------ SPØRG PILOTEN ------------------ */
+.spørg-indhold {
+  margin-top: 140px;
+  padding: 40px 80px;
+  max-width: 1500px;
+  margin-inline: auto;
+  min-height: 80vh;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.card {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card h2 {
+  color: #0780b8;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .spørg-indhold {
+    padding: 20px;
+  }
+}
+
+/* ------------------ KONTAKT ------------------ */
+.kontakt-main {
+  max-width: 900px;
+  margin: 120px auto 60px;
+  padding: 0 20px;
+}
+
+.kontakt-main h1,
+.kontakt-main h2 {
+  color: #0780b8;
+  margin-bottom: 20px;
+}
+
+.kontakt-main p {
+  color: #222;
+  line-height: 1.7;
+}
+
+.kontakt-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.kontakt-form label {
+  font-weight: 600;
+  color: #333;
+}
+
+.kontakt-form input,
+.kontakt-form textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.kontakt-form button {
+  background-color: #0780b8;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.kontakt-form button:hover {
+  background-color: #056999;
+}
+
+.om-mig {
+  background: #ffffff;
+  padding: 60px 40px;
+  margin: 60px auto;
+  max-width: 900px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  color: #222;
+}
+
+.om-mig h2 {
+  font-size: 2rem;
+  color: #0780b8;
+  margin-bottom: 20px;
+}
+
+.om-mig p {
+  line-height: 1.7;
+  color: #333;
+}
+
+.kontakt-boks-bund {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 10px;
+  margin: 50px auto;
+  max-width: 800px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.kontakt-boks-bund h2 {
+  color: #0780b8;
+  margin-bottom: 30px;
+}
+
+@media (max-width: 600px) {
+  .kontakt-main {
+    margin: 140px 20px 60px;
+  }
+}
+
+/* ------------------ FONTS ------------------ */
+
+@import url("https://fonts.googleapis.com/css2?family=Alumni+Sans+Pinstripe:ital@0;1&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap");
+
+h1 {
+  font-family: "Alumni Sans Pinstripe", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
